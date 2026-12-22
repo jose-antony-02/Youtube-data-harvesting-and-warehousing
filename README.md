@@ -16,3 +16,17 @@ This project aims to develop a user-friendly Streamlit application that utilizes
     Finally, you can display the retrieved data in the Streamlit app. You can use Streamlit's data visualization features to create charts and graphs to help users analyze the data.
 
 
+
+## Configuration
+
+Credentials are read from environment variables, never stored in the code. Copy `.env.example`, fill in your own values and export them before running:
+
+| Variable | What it is |
+|---|---|
+| `YOUTUBE_API_KEY` | Your YouTube Data API key |
+| `MONGODB_URI` | Connection string for your MongoDB database |
+| `MYSQL_PASSWORD` | Password for the local MySQL user |
+
+```
+streamlit run streamlit.py
+```
