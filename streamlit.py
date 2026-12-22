@@ -1,3 +1,4 @@
+import os
 import googleapiclient.discovery
 import pymongo
 import pandas as pd
@@ -9,7 +10,7 @@ import re
 
 #To connect with youtube
 
-api_key="AIzaSyCWS6VXLAgSmZRriSRXdIcJBPaG8Y-_FXg"
+api_key = os.environ["YOUTUBE_API_KEY"]
 youtube = googleapiclient.discovery.build("youtube", "v3", developerKey=api_key)
 
 
@@ -154,7 +155,7 @@ def get_comment_details(video_ids):
 
 # MongoDB connection
 
-client = pymongo.MongoClient("mongodb+srv://Jose2000:Jose2000@cluster0.9kw7ejt.mongodb.net/?retryWrites=true&w=majority")
+client = pymongo.MongoClient(os.environ["MONGODB_URI"])
 db = client["youtube"]
 
 
@@ -177,7 +178,7 @@ def channel_ids(channel_id):
 
 mydb=mysql.connector.connect(host='127.0.0.1',
                             user="root",
-                            password="",
+                            password=os.environ["MYSQL_PASSWORD"],
                             port=3306)
 cursor=mydb.cursor()
 
@@ -191,7 +192,7 @@ cursor.execute("create database if not exists youtube")
 def channels_sql():
         mydb = mysql.connector.connect(host="127.0.0.1",
                                 user="root",
-                                password="",
+                                password=os.environ["MYSQL_PASSWORD"],
                                 database= "youtube",
                                 port = "3306")
         cursor = mydb.cursor(buffered=True)
@@ -241,7 +242,7 @@ def channels_sql():
 def playlists_sql():
         mydb = mysql.connector.connect(host="127.0.0.1",
                                 user="root",
-                                password="",
+                                password=os.environ["MYSQL_PASSWORD"],
                                 database= "youtube",
                                 port = "3306")
         cursor = mydb.cursor(buffered=True)
@@ -291,7 +292,7 @@ def playlists_sql():
 def videos_sql():
         mydb = mysql.connector.connect(host="127.0.0.1",
                                 user="root",
-                                password="",
+                                password=os.environ["MYSQL_PASSWORD"],
                                 database= "youtube",
                                 port = "3306")
         cursor = mydb.cursor(buffered=True)
@@ -366,7 +367,7 @@ def videos_sql():
 def comments_sql():
         mydb = mysql.connector.connect(host="127.0.0.1",
                                 user="root",
-                                password="",
+                                password=os.environ["MYSQL_PASSWORD"],
                                 database= "youtube",
                                 port = "3306")
         cursor = mydb.cursor(buffered=True)
@@ -526,7 +527,7 @@ if choice == "SQL Data Warehouse":
 if choice == "Channel queries":
     mydb = mysql.connector.connect(host="127.0.0.1",
                                     user="root",
-                                    password="",
+                                    password=os.environ["MYSQL_PASSWORD"],
                                     database= "youtube",
                                     port = "3306")
     cursor = mydb.cursor(buffered=True)
